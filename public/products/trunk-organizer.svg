@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Foldable trunk organizer">
+  <rect width="360" height="270" rx="18" fill="#eef3f8"/>
+  <ellipse cx="181" cy="220" rx="119" ry="18" fill="#cbd8e4"/>
+  <path d="M76 104h208l-16 96H92z" fill="#13231d"/>
+  <path d="M104 122h52v58h-62zM166 122h52v58h-52zM228 122h36l-10 58h-26z" fill="#176f4d"/>
+  <path d="M104 92h152l28 12H76z" fill="#2b3d36"/>
+  <path d="M158 94c8-24 38-24 46 0" fill="none" stroke="#d98d19" stroke-width="10" stroke-linecap="round"/>
+  <text x="181" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#13231d">TRUNK KIT</text>
+</svg>

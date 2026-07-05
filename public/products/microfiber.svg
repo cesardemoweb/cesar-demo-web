@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Microfiber detail pack">
+  <rect width="360" height="270" rx="18" fill="#f3f5ef"/>
+  <ellipse cx="182" cy="220" rx="116" ry="18" fill="#d5ddcf"/>
+  <rect x="86" y="78" width="116" height="104" rx="18" fill="#2463a6"/>
+  <rect x="120" y="64" width="116" height="104" rx="18" fill="#d98d19"/>
+  <rect x="154" y="92" width="116" height="104" rx="18" fill="#176f4d"/>
+  <path d="M173 116h78M173 138h68M173 160h58" stroke="#eef7f3" stroke-width="8" stroke-linecap="round"/>
+  <text x="212" y="201" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#13231d">6 PACK</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Magnetic phone mount">
+  <rect width="360" height="270" rx="18" fill="#f1f5f6"/>
+  <ellipse cx="180" cy="221" rx="102" ry="17" fill="#cfdae0"/>
+  <rect x="128" y="48" width="96" height="150" rx="18" fill="#13231d"/>
+  <rect x="141" y="65" width="70" height="110" rx="10" fill="#f8fbfa"/>
+  <circle cx="176" cy="120" r="34" fill="#176f4d"/>
+  <circle cx="176" cy="120" r="16" fill="#d98d19"/>
+  <rect x="154" y="190" width="44" height="28" rx="12" fill="#2b3d36"/>
+  <path d="M138 224h76" stroke="#2b3d36" stroke-width="13" stroke-linecap="round"/>
+</svg>

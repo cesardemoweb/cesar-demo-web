@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Emergency tool set">
+  <rect width="360" height="270" rx="18" fill="#f5f2ed"/>
+  <ellipse cx="182" cy="220" rx="116" ry="18" fill="#ded7cc"/>
+  <rect x="92" y="104" width="176" height="92" rx="18" fill="#13231d"/>
+  <rect x="110" y="86" width="140" height="38" rx="16" fill="#d98d19"/>
+  <path d="M132 149h95" stroke="#f9fbfa" stroke-width="10" stroke-linecap="round"/>
+  <path d="M146 169h66" stroke="#176f4d" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="244" cy="150" r="16" fill="#2463a6"/>
+  <path d="M238 144l12 12M250 144l-12 12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

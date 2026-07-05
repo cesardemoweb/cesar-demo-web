@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Dashboard cleaner bottle">
+  <rect width="360" height="270" rx="18" fill="#eef5f1"/>
+  <ellipse cx="181" cy="220" rx="98" ry="17" fill="#cfded6"/>
+  <path d="M148 82h64l18 34v78a20 20 0 0 1-20 20h-60a20 20 0 0 1-20-20v-78z" fill="#176f4d"/>
+  <rect x="154" y="46" width="54" height="42" rx="12" fill="#13231d"/>
+  <path d="M208 54h44" stroke="#13231d" stroke-width="13" stroke-linecap="round"/>
+  <rect x="148" y="126" width="66" height="46" rx="10" fill="#f8fbfa"/>
+  <text x="181" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="900" fill="#176f4d">MATTE</text>
+  <circle cx="241" cy="128" r="23" fill="#d98d19"/>
+</svg>
