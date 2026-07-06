@@ -1,18 +1,24 @@
-# Cesar Demo Web
+# AutoCare Store
 
-A safe public demo storefront for an automotive accessories shop.
+An automotive accessories storefront prepared for the hackathon submission.
+
+Live app: https://cesar-demo-web.vercel.app
 
 This project is intentionally separate from the private Cesar Store production
-codebase. It contains only demo data, local product assets, and a Supabase-ready
-schema for the next implementation phase.
+codebase. It contains competition-safe data, local product assets, and a
+Supabase-backed catalog and order flow.
 
-## Current Demo Features
+## Current Features
 
 - Product catalog with search, category filters, and sorting.
-- Cart with quantity controls and local checkout confirmation.
+- Cart with quantity controls and order submission.
+- Atomic Supabase order creation through a database function.
+- Customer order tracking by reference and phone number.
+- Operations console for reviewing orders and changing fulfillment status.
+- Customer-facing order status messages.
 - Local SVG product assets, no external product data.
-- No production credentials, customer data, or private automation code.
-- Supabase schema draft for products and demo orders.
+- No production credentials, real customer data, or private automation code.
+- Supabase schema for products and orders.
 
 ## Local Development
 
@@ -49,8 +55,7 @@ This repository is designed to be public:
 
 ## Next Phase
 
-1. Create a fresh Supabase project.
-2. Apply and review `supabase/schema.sql`.
-3. Seed demo products.
-4. Replace local checkout confirmation with demo order persistence.
-5. Deploy through a separate GitHub and Vercel account.
+1. Run TestSprite against the live URL.
+2. Fix any failures from the TestSprite bundle.
+3. Document each loop iteration in `LOOP.md`.
+4. Submit the live URL, public repo, and TestSprite account in Discord.

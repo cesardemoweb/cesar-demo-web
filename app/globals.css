@@ -634,6 +634,238 @@ a {
   padding: 12px;
 }
 
+.success-message a {
+  color: var(--green-strong);
+  font-weight: 900;
+  text-decoration: underline;
+}
+
+.console-page {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.console-shell {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin: 0 auto;
+  max-width: 860px;
+  padding: 24px;
+}
+
+.console-shell-wide {
+  max-width: 1180px;
+}
+
+.back-link {
+  align-items: center;
+  color: var(--muted);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 800;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.console-heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.console-heading svg {
+  color: var(--green);
+  margin-top: 3px;
+}
+
+.console-heading h1 {
+  font-size: 34px;
+  letter-spacing: 0;
+  line-height: 1;
+  margin: 0;
+}
+
+.console-heading p {
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+
+.lookup-form {
+  align-items: end;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr auto;
+  margin-bottom: 18px;
+}
+
+.operations-form {
+  grid-template-columns: 1fr auto;
+}
+
+.lookup-form label {
+  color: var(--muted);
+  display: grid;
+  font-size: 13px;
+  font-weight: 800;
+  gap: 7px;
+}
+
+.lookup-form input,
+.status-row select {
+  background: #fbfcfc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  min-height: 44px;
+  outline: 0;
+  padding: 0 12px;
+}
+
+.notice-message {
+  background: var(--surface-strong);
+  border: 1px solid #c5d9cf;
+  border-radius: 8px;
+  color: var(--green-strong);
+  font-weight: 800;
+  line-height: 1.45;
+  margin-bottom: 16px;
+  padding: 13px;
+}
+
+.order-detail-card,
+.operation-order-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+}
+
+.order-detail-head,
+.operation-order-head,
+.order-detail-grid {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.order-detail-head span,
+.order-detail-grid span,
+.operation-order-head span {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.order-detail-head strong {
+  font-size: 28px;
+}
+
+.status-chip {
+  align-items: center;
+  border-radius: 8px;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 900;
+  min-height: 34px;
+  padding: 0 11px;
+}
+
+.status-received,
+.status-confirmed {
+  background: #eaf6ef;
+  color: var(--green-strong);
+}
+
+.status-packing,
+.status-out_for_delivery {
+  background: #fff5dd;
+  color: #87540d;
+}
+
+.status-delivered {
+  background: #e8f1ff;
+  color: var(--blue);
+}
+
+.status-cancelled {
+  background: #fff0f0;
+  color: #9b2c2c;
+}
+
+.customer-message {
+  background: #f8faf9;
+  border-radius: 8px;
+  color: #394742;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 0;
+  padding: 14px;
+}
+
+.order-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.order-items-list {
+  display: grid;
+  gap: 8px;
+}
+
+.order-items-list div {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+
+.operations-list {
+  display: grid;
+  gap: 14px;
+}
+
+.operation-order-head h2 {
+  font-size: 22px;
+  margin: 4px 0;
+}
+
+.operation-order-head p {
+  color: var(--muted);
+  font-weight: 700;
+  margin: 0;
+}
+
+.operation-order-head > strong {
+  font-size: 22px;
+}
+
+.status-row {
+  align-items: start;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 220px 1fr;
+}
+
+.status-row p {
+  background: #f8faf9;
+  border-radius: 8px;
+  color: #394742;
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 0;
+  padding: 12px;
+}
+
 @media (max-width: 1180px) {
   .topbar {
     grid-template-columns: 1fr;
@@ -683,6 +915,13 @@ a {
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lookup-form,
+  .operations-form,
+  .order-detail-grid,
+  .status-row {
+    grid-template-columns: 1fr;
   }
 }
 

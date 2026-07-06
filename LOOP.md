@@ -1,9 +1,9 @@
 # TestSprite Loop Log
 
-## Phase 1 - Local Demo Build
+## Phase 1 - Local Storefront Build
 
-Goal: create a public-safe storefront demo before connecting Supabase, GitHub,
-or Vercel.
+Goal: create a public-safe storefront before connecting Supabase, GitHub, or
+Vercel.
 
 Implemented locally:
 
@@ -11,18 +11,22 @@ Implemented locally:
 - Search, category filtering, and sorting.
 - Product cards with local assets.
 - Cart quantity controls.
-- Demo checkout form.
+- Checkout form.
 - Public-repo safety files.
+- Supabase atomic order function.
+- Customer tracking page.
+- Operations console for status changes.
 
 Pending:
 
 - Supabase project connection.
-- Demo product seeding.
-- Persisted demo orders.
+- TestSprite generated tests.
+- TestSprite failure-bundle fixes.
 - TestSprite generated test loop.
 - Public deployment URL.
 
 ## Safety Notes
 
-This demo must remain separate from the private Cesar Store project. Do not copy
-production `.env` files, private customer data, service keys, or old Git history.
+This public project must remain separate from the private Cesar Store project.
+Do not copy production `.env` files, private customer data, service keys, or old
+Git history.

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cesar Demo Web",
-  description: "A safe public demo storefront for automotive accessories."
+  title: "AutoCare Store",
+  description: "Automotive accessories storefront with live catalog and order flow."
 };
 
 export default function RootLayout({

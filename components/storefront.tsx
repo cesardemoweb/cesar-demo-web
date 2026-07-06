@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   CheckCircle2,
   ChevronRight,
@@ -40,8 +41,9 @@ export function Storefront() {
   const [cart, setCart] = useState<Record<string, number>>({});
   const [activeProduct, setActiveProduct] = useState<Product>(fallbackProducts[0]);
   const [orderMessage, setOrderMessage] = useState("");
+  const [lastTrackingCode, setLastTrackingCode] = useState("");
   const [dataMessage, setDataMessage] = useState(
-    isSupabaseConfigured ? "Loading Supabase products..." : "Using local demo products."
+    isSupabaseConfigured ? "Loading live products..." : "Using local product data."
   );
 
   useEffect(() => {
@@ -55,11 +57,11 @@ export function Storefront() {
         if (!isMounted || !remoteProducts?.length) return;
         setProducts(remoteProducts);
         setActiveProduct(remoteProducts[0]);
-        setDataMessage("Supabase products loaded.");
+        setDataMessage("Live product catalog loaded.");
       } catch (error) {
         console.error("Supabase product load failed", error);
         if (isMounted) {
-          setDataMessage("Supabase unavailable. Showing local demo products.");
+          setDataMessage("Live catalog unavailable. Showing local products.");
         }
       }
     }
@@ -156,13 +158,16 @@ export function Storefront() {
       });
 
       setCart({});
+      setLastTrackingCode(
+        result.mode === "supabase" ? result.trackingCode : result.orderId.slice(0, 8).toUpperCase()
+      );
       setOrderMessage(
         result.mode === "supabase"
-          ? `Demo order saved in Supabase. Ref: ${result.orderId.slice(0, 8)}`
-          : "Demo order captured locally. Supabase persistence comes next."
+          ? `Order received. Tracking ref: ${result.trackingCode}`
+          : `Order received locally. Tracking ref: ${result.orderId.slice(0, 8).toUpperCase()}`
       );
     } catch (error) {
-      console.error("Demo order failed", error);
+      console.error("Order failed", error);
       setOrderMessage("Order could not be saved. Please try again.");
     }
   };
@@ -170,11 +175,11 @@ export function Storefront() {
   return (
     <main className="storefront">
       <header className="topbar">
-        <a className="brand" href="#catalog" aria-label="AutoCare Demo home">
+        <a className="brand" href="#catalog" aria-label="AutoCare home">
           <span className="brand-mark">A</span>
           <span>
-            <strong>AutoCare Demo</strong>
-            <small>Public hackathon storefront</small>
+            <strong>AutoCare</strong>
+            <small>Automotive accessories store</small>
           </span>
         </a>
 
@@ -190,6 +195,8 @@ export function Storefront() {
         <nav className="top-actions" aria-label="Store sections">
           <a href="#catalog">Catalog</a>
           <a href="#cart">Cart</a>
+          <Link href="/track">Track</Link>
+          <Link href="/operations">Ops</Link>
           <a href="#checkout">Checkout</a>
           <span className="cart-pill" aria-label={`${cartCount} items in cart`}>
             <ShoppingCart size={17} aria-hidden="true" />
@@ -200,10 +207,10 @@ export function Storefront() {
 
       <section className="spotlight" aria-label="Featured product">
         <div className="spotlight-copy">
-          <h1>Car-care essentials, ready for a safe public demo.</h1>
+          <h1>Car-care essentials, ready for fast everyday orders.</h1>
           <p>
-            Browse realistic sample products, add items to cart, and submit a demo order
-            without touching any production data.
+            Browse automotive accessories, add items to cart, and place an order with
+            live catalog data.
           </p>
           <div className="spotlight-actions">
             <button className="primary-button" onClick={() => addToCart(activeProduct)}>
@@ -239,7 +246,7 @@ export function Storefront() {
       <section className="workflow-strip" aria-label="Fulfillment summary">
         <div>
           <Truck size={19} aria-hidden="true" />
-          <span>Same-day demo delivery flow</span>
+          <span>Same-day delivery workflow</span>
         </div>
         <div>
           <PackageCheck size={19} aria-hidden="true" />
@@ -288,14 +295,14 @@ export function Storefront() {
 
           <div className="demo-note">
             <CheckCircle2 size={18} aria-hidden="true" />
-            <p>{dataMessage} No production credentials or private Cesar Store data.</p>
+            <p>{dataMessage} No private Cesar Store data is used.</p>
           </div>
         </aside>
 
         <section className="catalog" id="catalog" aria-label="Product catalog">
           <div className="catalog-heading">
             <div>
-              <h2>Demo catalog</h2>
+              <h2>Product catalog</h2>
               <p>{filteredProducts.length} products available for test orders</p>
             </div>
           </div>
@@ -388,7 +395,7 @@ export function Storefront() {
           ) : (
             <div className="empty-cart">
               <ShoppingCart size={28} aria-hidden="true" />
-              <p>Your demo cart is empty.</p>
+              <p>Your cart is empty.</p>
             </div>
           )}
 
@@ -410,7 +417,7 @@ export function Storefront() {
           <form className="checkout" id="checkout" onSubmit={submitOrder}>
             <label>
               Name
-              <input name="name" required placeholder="Demo customer" />
+              <input name="name" required placeholder="Customer name" />
             </label>
             <label>
               Phone
@@ -421,14 +428,19 @@ export function Storefront() {
               <input name="area" required placeholder="Nasr City" />
             </label>
             <button className="primary-button" type="submit" disabled={!cartLines.length}>
-              Place demo order
+              Place order
             </button>
           </form>
 
           {orderMessage ? (
             <div className="success-message" role="status">
               <CheckCircle2 size={18} aria-hidden="true" />
-              {orderMessage}
+              <span>{orderMessage}</span>
+              {lastTrackingCode ? (
+                <Link href={`/track?ref=${encodeURIComponent(lastTrackingCode)}`}>
+                  Track order
+                </Link>
+              ) : null}
             </div>
           ) : null}
         </aside>

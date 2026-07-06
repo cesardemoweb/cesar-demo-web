@@ -1,5 +1,5 @@
--- Draft schema for the public Cesar Demo Web project.
--- Run this only inside the new demo Supabase project, never production.
+-- Draft schema for the public AutoCare Store project.
+-- Run this only inside the new competition Supabase project, never production.
 
 create table if not exists public.products (
   id text primary key,
@@ -24,7 +24,7 @@ create table if not exists public.demo_orders (
   subtotal integer not null check (subtotal >= 0),
   delivery_fee integer not null default 0 check (delivery_fee >= 0),
   total integer not null check (total >= 0),
-  status text not null default 'demo_received',
+  status text not null default 'received',
   created_at timestamptz not null default now()
 );
 
@@ -55,14 +55,16 @@ to anon, authenticated
 using (true);
 
 drop policy if exists "Anyone can create demo orders" on public.demo_orders;
-create policy "Anyone can create demo orders"
+drop policy if exists "Anyone can create public orders" on public.demo_orders;
+create policy "Anyone can create public orders"
 on public.demo_orders
 for insert
 to anon, authenticated
 with check (true);
 
 drop policy if exists "Anyone can create demo order items" on public.demo_order_items;
-create policy "Anyone can create demo order items"
+drop policy if exists "Anyone can create public order items" on public.demo_order_items;
+create policy "Anyone can create public order items"
 on public.demo_order_items
 for insert
 to anon, authenticated

@@ -5,8 +5,12 @@ out
 .env.local
 .env*.local
 *.log
+passwords.txt
+*password*
+*secret*
 coverage
 .vercel
+supabase/.temp
 dist
 build
 tsconfig.tsbuildinfo

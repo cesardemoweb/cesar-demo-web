@@ -30,6 +30,28 @@ export type DemoOrderInput = {
   }>;
 };
 
+export type OrderItemSummary = {
+  productName: string;
+  unitPrice: number;
+  quantity: number;
+};
+
+export type PublicOrder = {
+  id?: string;
+  tracking_code: string;
+  customer_name: string;
+  phone: string;
+  area: string;
+  subtotal: number;
+  delivery_fee: number;
+  total: number;
+  status: string;
+  customer_message: string;
+  created_at: string;
+  updated_at: string;
+  items: OrderItemSummary[];
+};
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -71,34 +93,69 @@ export async function fetchDemoProducts() {
 }
 
 export async function createDemoOrder(order: DemoOrderInput) {
-  if (!supabase) return { mode: "local" as const };
+  const orderId = crypto.randomUUID();
 
-  const { data: createdOrder, error: orderError } = await supabase
-    .from("demo_orders")
-    .insert({
-      customer_name: order.customerName,
-      phone: order.phone,
-      area: order.area,
-      subtotal: order.subtotal,
-      delivery_fee: order.deliveryFee,
-      total: order.total
-    })
-    .select("id")
-    .single();
+  if (!supabase) return { mode: "local" as const, orderId };
 
-  if (orderError) throw orderError;
-
-  const { error: itemsError } = await supabase.from("demo_order_items").insert(
-    order.items.map((item) => ({
-      order_id: createdOrder.id,
-      product_id: item.productId,
-      product_name: item.productName,
-      unit_price: item.unitPrice,
+  const { data, error } = await supabase.rpc("create_public_order", {
+    p_customer_name: order.customerName,
+    p_phone: order.phone,
+    p_area: order.area,
+    p_items: order.items.map((item) => ({
+      productId: item.productId,
       quantity: item.quantity
     }))
-  );
+  });
 
-  if (itemsError) throw itemsError;
+  if (error) throw error;
 
-  return { mode: "supabase" as const, orderId: createdOrder.id as string };
+  const createdOrder = Array.isArray(data) ? data[0] : data;
+
+  return {
+    mode: "supabase" as const,
+    orderId: createdOrder.order_id as string,
+    trackingCode: createdOrder.tracking_code as string
+  };
+}
+
+export async function trackPublicOrder(trackingCode: string, phone: string) {
+  if (!supabase) return null;
+
+  const { data, error } = await supabase.rpc("track_public_order", {
+    p_tracking_code: trackingCode,
+    p_phone: phone
+  });
+
+  if (error) throw error;
+  return ((Array.isArray(data) ? data[0] : data) ?? null) as PublicOrder | null;
+}
+
+export async function listPublicOrders(operationsCode: string) {
+  if (!supabase) return [];
+
+  const { data, error } = await supabase.rpc("list_public_orders", {
+    p_operations_code: operationsCode
+  });
+
+  if (error) throw error;
+  return (data ?? []) as PublicOrder[];
+}
+
+export async function updatePublicOrderStatus(input: {
+  operationsCode: string;
+  orderId: string;
+  status: string;
+  customerMessage: string;
+}) {
+  if (!supabase) throw new Error("Supabase is not configured");
+
+  const { data, error } = await supabase.rpc("update_public_order_status", {
+    p_operations_code: input.operationsCode,
+    p_order_id: input.orderId,
+    p_status: input.status,
+    p_customer_message: input.customerMessage
+  });
+
+  if (error) throw error;
+  return Array.isArray(data) ? data[0] : data;
 }
